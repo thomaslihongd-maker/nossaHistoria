@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Nossa Linha do Tempo 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Parisienne&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff8fb;
+            --paper: #fff;
+            --ink: #50304d;
+            --soft: #ffb3c7;
+            --soft2: #ffdce6;
+            --accent: #ff6b9e;
+            --shadow: 0 8px 24px rgba(255, 107, 158, .18);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: Poppins, system-ui;
+            line-height: 1.5;
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        .wrap {
+            max-width: 760px;
+            margin: auto;
+            padding: 20px 14px 100px;
+        }
+
+        .hero {
+            text-align: center;
+            background: radial-gradient(120% 120% at 100% 0, var(--soft), var(--soft2) 40%, var(--paper) 70%);
+            border-radius: calc(var(--radius)+6px);
+            box-shadow: var(--shadow);
+            padding: 30px 18px 24px;
+        }
+
+        .hero h1 {
+            font-family: Parisienne, cursive;
+            font-size: clamp(32px, 8vw, 56px);
+            margin: 6px 0;
+        }
+
+        .hero p {
+            font-weight: 300;
+            opacity: .9;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: var(--paper);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .divider {
+            height: 14px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="14" viewBox="0 0 120 14"><path d="M6.5 7c0-3 3-5 5.5-5s5.5 2 5.5 5-3 7-5.5 7S6.5 10 6.5 7z" fill="%23ff6b9e"/><rect x="24" y="6" width="92" height="2" rx="1" fill="%23ffd1df"/></svg>') center/auto no-repeat;
+            opacity: .6;
+            margin: 6px 0 14px;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 0 0 6px 2px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ffd1df;
+        }
+
+        .moment {
+            position: relative;
+            padding-left: 30px;
+            margin: 16px 0;
+        }
+
+        .moment::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: .4rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px #ffe6ef;
+        }
+
+        .moment h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .moment p {
+            margin: 0;
+            font-size: 14px;
+            opacity: .95;
+        }
+
+        .grid {
+            .grid {
+                display: grid;
+                gap: 12px;
+                grid-template-columns: 1fr;
+                /* uma coluna = imagens empilhadas */
+            }
+        }
+
+        .grid figure {
+            margin: 0;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            background: #f7eef2;
+        }
+
+        .grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .grid figcaption {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            background: rgba(255, 255, 255, .8);
+            font-size: 12px;
+            padding: 3px 6px;
+            border-radius: 8px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, .95);
+            border-top: 1px solid #ffe1ec;
+            backdrop-filter: blur(6px);
+            padding: 10px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn.alt {
+            background: #fff;
+            color: var(--accent);
+            border: 1px solid #ffd1df;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            70% {
+                transform: translateY(-70vh) scale(1.3);
+                opacity: .8;
+            }
+
+            90% {
+                transform: translateY(-90vh) scale(1);
+                opacity: .3;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(.8);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+
+        <header class="hero">
+            <h1>Ester & Thomas
+            </h1>
+            <p>meus momentos felizes te vendo com meu ponto de vista</p>
+        </header>
+
+        <section class="card">
+            <h2>Linha do Tempo</h2>
+            <div class="divider"></div>
+            <div class="timeline">
+                <article class="moment">
+                    <h3>19/11/2022 — Primeiro Oi</h3>
+                    <p>Foi em um sabado qualquer trabalhando, quando me aparece essa bela moça , eu julgo ser
+                        patricinhas e me aparece perguntando se aceitava cartão, digo que sim e papo vai papo vem , para
+                        mim que não tive muita relação com mulher nem para dar ideia e até sendo cético sobre amor, eu
+                        me deparo com o AMOR À PRIMEIRA VISTA, conversando pouco ela me pergunta a idade , digo 19 e ela
+                        assustada ?? me responde um também kkk, fiquei tão apaixonado pela sua beleza , jeito
+                        descontraido e leve, porém, do fato de ser meio tímido ,acabei não pedindo o numero, passei dias
+                        e noites
+                        me sentindo idiota por nao ter perguntado o nome e nem tentado pedir o numero , ooo
+                        arrependimento que perdurou por dias.</p>
+                </article>
+                <article class="moment">
+                    <h3>26/11/2022 — Segundo Oi</h3>
+                    <p>Cá estou eu para mais um dia como outro, até que por volta das 10 da manha me aparece essa mesma
+                        moça olhando para mim e mandando um "buenos dias" com um sorriso discreto,meu coração bateu como
+                        nunca naquele momento , fiquei extremamente feliz tentei aproveitar o maximo a conversa e
+                        ouvindo historia de um tucano que apareceu machucado e que se fosse para morrer ,para ir para
+                        outro lugar , alem de me contar outra historia que mencionou o nome dela e que dava aulas para
+                        crianças na wizard, fiquei mais encantado ainda por ser professora de ingles tao nova, por ja
+                        ter maturidade de dar aula, ser inteligente por ser fluente em outra lingua e já trabalhar nessa
+                        idade, a qual nao conhecia ninguem trabalhando cedo com essa idade no meu circulo de amigos,
+                        acabei inevitalmente me apaixonando mais e no fim a mesma me acaba pedindo o insta que eu nao
+                        possua,apenas disse "nao" e antes de eu pedir o numero de telefone ela já acabou indo embora
+                        numa pressa, mais uma vez triste já que pensei que por conta desse ocorrido nunca mais iria
+                        ve-la
+                        novamente.</p>
+                </article>
+                <article class="moment">
+                    <h3>03/12/2022 — Meu dia de glória chegou</h3>
+                    <p>Já havia pensado que tinha errado e que nunca mais iria ve-la na minha vida, nesse dia com a
+                        menor esperança ela aparece de frente para meus olhos com o "buenos dias" sorrindo, como fiquei
+                        feliz naquele dia tambem ,ja tomei coragem e não perdi tempo ,ja dei um papo que queria reforçar
+                        o ingles como migué e pedi o numero e ela passou e mandou uma figurinha de uma crianca neguinha
+                        com legenda em arabe, apartir daí ja vi que podia ter um pouco mais
+                        de intimidade e tentar me aproximar,alem de me contar que era o ultimo dia dela aqui antes das
+                        ferias,mas tudo bem, fiquei tão feliz naquele dia que no dia seguinte fui correr
+                        10km para comemorar (nunca nem corri 5km na minha vida) e fomos conversando e se conhencendo
+                        amei de mais cada conversa nossa, mas só querendo amizade já que querer relacionar parecia
+                        inviavel por sermos de cidades diferentes,mal esperava eu o futuro que me entregou.</p>
+                </article>
+                <article class="moment">
+                    <h3>??/01/2023 — O reencontro</h3>
+                    <p>Papo vai papo vem,só achava meio estranho mandar qualquer coisa de qualquer coisa como
+                        visualização unica,mas tudo bem e comecei a usar essa função que nunca vi na vida, fora outras
+                        que por influencia dela eu mudei como voltar usar all star porque ela gostava.Sem me avisar nem
+                        nada que as aulas dela voltaram ,eu a vejo denovo e fico contente como sempre e conversa vai e
+                        vem e fico sabendo que as aula seria até abril fiquei triste por saber de um prazo maximo
+                        que a veria
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>Algum sabado ai — primeira vez vendo minha futura sogra hehe</h3>
+                    <p> Mais um dia ansioso esperando o tempo passar ,vejo que voce estava demorando para aparecer, logo
+                        pensei que nao teria aula ou teria ido por outra rota, até que entao aparece com sua mãe, fiquei
+                        muito surpreso, ja que nao podia ter a conversa igual sempre contigo e com sua mãe fiquei
+                        nervoso e comecei a fazer qualquer coisa para fazer o clima ficar mais leve.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>12/03/2023 — Primeiro date</h3>
+                    <p> Durante as nossas conversa via whatsapp, mandei o verde de que queria sair com você algum dia e
+                        fui correspondido,mas nao sabia quando. Esse dia foi 12/03/2023 em uma aula de domingo da sky
+                        angels e depois o zoologico ,voce com seus pais tinha um tempo livre e voce me convidou para ir
+                        no
+                        cinema. Voces falaram que iriam no restaurante e depois no shopping e eu voltando da academia.
+                        quando eu me arrumando e voces falaram que nao foram no restaurante e que foram direto no
+                        shopping, fui correndo chamar o uber e sabendo que voce havia escolhido um filme de terror que
+                        estava prestes a acontecer, saio do uber correndo com caimbra nas perna kkkkkkk e procurando o
+                        cinema que fazia anos que nao ia ao rio preto shopping, no cinema enfim, sacrifiquei o filme
+                        para ficar te admirando e muito contente , deu um sonin e ja meti o migué de ficar apoiado no
+                        seu ombro, slk jogador demais. Após o filme fomos na falecida sorveteria jah do shopping que eu
+                        amava , te ajudei a escolher uns sabores e acabei pegando bastante do sorvete de cupuaçu para
+                        experimentar e que sorverte ruim. Passou um tempo esperando seus pais e eu extremamente
+                        ansioso novamente(suspeito até hoje que meu nivel de ansiedade não é normal mas blz), conheci
+                        seu pai , cumprimente ele e fiquei com medo, normal ficar com medo do pai de menina que gosta,
+                        fomos andando um pouco e sua mae vendo as sandalia ,seu pais vai para o cara com uma extressao
+                        de estresse,fiquei com medo dele nao ter gostado de mim, sua mae demorava vendo sandaria, queria
+                        andar mais um pouco com voce mas fomos impedidos pela Dona Marcia. Nos despedimos e fiquei muito
+                        feliz :D.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>21/05/2023 — Segundo date</h3>
+                    <p> Pensando que nunca mais iria ter oportunidade de te ver, apareceu um evento da sua escola de ir
+                        ao museu do aviao ou algo do tipo e que voce poderia ficar o resto do domingo comigo. Eu com
+                        minha calma, fiquei esperando o seu sinal de que havia terminado o passeio e eu vendo o tempo
+                        passar muito devagar e fazia qualquer coisa para ver se o tempo agilizava até que o momento
+                        chegou e fui esperar na portaria do prédio, te avistei saindo do uber cheio das malas, antes
+                        de entrar no prédio fui cobrar na brincadeira o selinho que voce havia me prometido, mas sem
+                        pretenção já que até ai era só amizade,e recebendo o contato de seus labios me senti revigorado
+                        , como se meu mes já havia sido pago, que qualquer coisa ja nao estragaria mais meu dia durante
+                        o mes, coloquei suas coisas em casa e fomos passear , fomos no rio preto shopping vimos o filme
+                        e eu na mesma da ultima vez, nao me importava com o filme, só queria ficar te admirar de perto o
+                        maximo que pudesse, que mulher espetacular, passando disso fomos procurar sua amiga com um amigo
+                        dela e nao achamos , fomos no iguatemi almoçar/jantar , fizemos o pior pedido de comida possivel
+                        kkkkkk nao enchia e eu nao sentia gosto por conta da feliciadade , trombamos sua amiga ,
+                        compramos sorvete para rachar e fomos embora, pegando suas coisa e esperando um pouco no sofá do
+                        prédio, eu te aprecisando e olhando sua boca, acho que tinha uma placa anunciando o que eu
+                        queria mas nao sabia pedir voce me oferece um beijo, nunca beijei assim na vida , sabia nem como
+                        reagir ,para voce podia ter sido o pior beijo da sua vida,mas para mim foi o ápice, primeira vez
+                        que consigo ficar com alguem que gostava e ainda beijar desse jeito , "borboletas na barriga".
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>??/07 ou 06/2023 — outro sabado</h3>
+                    <p> Apos algumas semanas sem aula sua, nao te vi e nem estava conversando direito, pensei que voce
+                        tinha odiado me dar aquele beijo e fiquei até mal por nao ter te oferecido algo bom, depois de
+                        semanas voce aparece com o Bruno , novo estudante da sky angels, fiquei sem jeito de falar sobre
+                        a ultima vez que saimos e deixar passar, só conversando qualquer coisa nos 3 enquanto atendia
+                        clientes.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>10/06/2023 — ultimo date</h3>
+                    <p> Voce havia informado que esse seria o seu ultimo dia de aula, esta triste ,triste e triste que
+                        nao iria mais te ver, e queria passear um pouco ,sem ser na loja como sempre e havia concordado,
+                        porém a prova que eu tinha que marcar nao era possivel fazer nem quarta, nem quinta e nem na
+                        sexta, sobrando apenas o sabado, nao sabendo se iria conseguir te ver , acabei agindo de forma
+                        totalmente emocial, coisa que acho que voce nunca viu kkk, a prova começava as 9:00 e tinha fila
+                        de entrar e sabendo que voce chegaria em rio preto por volta das 9:45 , fiz a prova de qualquer
+                        jeito em menos de 10min e nao me importando nada com o resultado, só havia um propósito, te ver.
+                        Saindo da prova e combinando o ponto de encontro a ansiedade veio forte , e te vendo na frente
+                        do torra torra acabei te dando o abraçado mas feliz e triste ao mesmo tempo , andamos no praça
+                        shopping ,te vi comendo um lanchao , tiramos uma fotinha fofa e me expulsando. A partir dai veio
+                        uma parte da historia que voce nunca soube e nem queria contar, mas fiquei estremamente triste e
+                        frustando , voce mal me respondia , falou que ainda tinha a carteirinha e podia me ver algum dia
+                        e esse dia nao chegou, fiquei triste por mim ,por ter tentado o que podia para te conquistar e
+                        mesmo assim nao podia, nao por culpa sua, mas por mim de ter falhado , de ter perdido na frente
+                        dos meus olhos a pessoa que mais gostei ,mais tentei e no fim deu nada, a unica forma minha de
+                        tentar manter a linha era descontando em tudo , seja nos estudos , seja na academia, queria ser
+                        o melhor e com melhor desempenho, usando essa minha falha como combustivel, foi nessa epoca de
+                        tanto estresse e tristeza que o pessoal acabou falando da minha perda de cabelo que
+                        provavelmente foi gerado por estresse , ai ja nao estava bem e a autoestima abaixando,nao sabia
+                        o que seria de mim.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>01 e 02/01/2024 — minha esperança voltou</h3>
+                    <p> Depois de tentavas e mais tentativas minha de querer conversar com voce no dia 1 de janeiro voce
+                        me manda um feliz ano novo, coisa que me alegrou e que nao esperava, nao tinha odio de voce, até
+                        porque não teria como te obrigar a se apaixonar por mim e que tambem podia ter ocorrido
+                        situações chatas na sua vida. Apos esse feliz ano novo, desejei o mesmo e mandei a foto do céu
+                        que esta lindo no momento e fui ignorado kkkkk eita dureza. No dia seguinte fui sair com o
+                        pessoal, tinha nada pra fazer mesmo e no meio do role voce me manda um textao, fiquei sem reação
+                        ,estava tremendo e queria ler mas nao podia . chegando em casa eu li com calma e ascendeu a
+                        esperança em meu coração.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>05/04/2024 — Primeiro date e vi que recebi uma segunda chance</h3>
+                    <p> Após meses conversando todo dia ,como se nada tivesse acontecido , como melhores amigos , eu
+                        queria te ver mas tambem nao queria por conta do cabelo que tinha perdido um pouco, fiz um
+                        cansulta na dermato e começei a usar os produtos certos manipulados, mesmo nao vendo muito
+                        resultado... e entao dia 05/04 foi combinado da gente se ver por conta do aniversario do seu pai
+                        e do meu, comemos no boi bom e no futuro fomos até que mais vezes do que necessarop kk, fiquei
+                        com
+                        insegurança ,mas no fim deu tudo certo e voce me tratou bem e me deu um presente, coisa que
+                        nunca
+                        recebi por exemplo, foi nesse ponto que tive a certeza que recebi outra chance que faria de tudo
+                        para te conquistar e que nao iria falhar novamente.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>11/05/2024 — Segundo date</h3>
+                    <p> Não lembro o motivo, mas voces iriam passar em monte aprazivel ficar com seus avos e
+                        aproveitaram e foram me ver, nao vendo melhoras no cabelo e com a autoestima daquele jeito,
+                        deixei o cabelo crescer e esconder as falhas (sei que estou falando muito de mim, mas o intuito
+                        disso aqui era mostrar tudo que estava acontecendo na minha visao e que voce nao sabia),enfim o
+                        cabelo ficou um negocio meio estranho mas blz , comemo lanche vimo
+                        cinema,uma vibe gostosa e tranquila , voltando para casa demos a bitoca padrao que se tornou
+                        depois, cada vez que te dava uns beijo ficava muito mas muito feliz , era como se tudo que
+                        quisesse estava se realizando. Em paralelo ,te ensinei a como fazer importacao para voce usar ou
+                        vender até dicas de como
+                        treinar costas e voce abraçou todas as minhas ideias, sou grato por tudo.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>02/06/2024 — terceiro date e com mais liberdade</h3>
+                    <p> Quando me contou que tinha a passagem que seria da festa junina da skyangel e nao acabou indo, e
+                        que
+                        podia trocar, senti que nesse dia podia ter a liberdade e de ficar com voce sem ser vigiado e
+                        sem pressa, ja acordei mais cedo que o costume por conta da ansiedade e mesmo assim atrasei para
+                        te visitar porque voce nao sabia que domingo nao parava na area vip, nao lembros os detalhes, só
+                        que foi perfeito para mim, aproveitamos tanto cada momento, foi muito especial para mim e
+                        aqueles beijo pela primeira vez na escada me arrepia até hoje.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>14/07/2024 — Primeira vez na CCB e passeio no shopping</h3>
+                    <p> Passou um tempinho e pá, voce me convida para a igreja de voces e falou que queria que eu fosse
+                        conhecer algum dia, fico no começo meio desconfortavel por ser um lugar novo e iria estar saindo
+                        da minha zona
+                        de coforto,mas teria que me acostumar com isso querendo ou nao, lembro que estava fresco no dia
+                        e combinamos de voces
+                        me buscarem cedo e me levar la, chegando la com a roupa toda "errada" e voces me instruiram e
+                        deu tudo certo ,fiquei no
+                        lado do seu pai e copiando todos os movimentos dele, saiu muito da minha rotina e acabei
+                        gostando, dava uma sensação de leveza
+                        que quase nunca sinto na vida na correria do dia a dia, e em seguidas fomos no shopping
+                        novamente por falta de opcao e nao podia reclamar
+                        almoçamos separados dos seus pais,um sushi por peso e voce puxando assunto com uma senhora sobre
+                        a comida arabe que ela estava comendo kk
+                        e fomos ver um filme, na saida batemos um pouco de perna, sua mae falou que dormiu no banheiro,
+                        fomos ver o milkmoo que queria experimentar que voce falou que era muito bom mas nao pegamos,
+                        slk passa de 1000kcal da nao,
+                        ai pegamos um de ovomaltine em outra lugar , compartilhamos e acabei engasgando uma hora e no
+                        fim sua mae tomou o restante e
+                        trambanho a sua chefe da wizard, vimos umas roupa e fomos embora. Mo paz esses roles de domingo
+                        que tenho tanta saudades (ganhei uma polo branca nesse dia mo paz), fora que eu que tinha que ir
+                        te ver, era sempre voces vindo para ca.
+
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>25/08/2024 — quinto date</h3>
+                    <p> voces haviam planejado sair da casa da sua vó novamente mas sem contar para ela que era do
+                        futuro namoradinho da ester ainda por nao ser algo oficial , marcamos de nos ver mais tarde
+                        ,voces tiveram umas enroladas e eu na ansiedade , quando voces estavam prontos e chegando no
+                        iguatemi e noto dentro do carro que havia selecionado o shopping erradoIKKKKKKK, queria rir mas
+                        estava com odio, sorte que o motorista fez a boa e mudou de rota comigo pagando a diferença. eu
+                        correndo nos encontramos de frente ao cinema ,demos um abraço gostoso e iriamos ver o corvo,mas
+                        havia esgotado e fomos ver alien x predator que filme ruim slk, fomos comer um hotdog e te
+                        acompanhei ate o kfc e foi naquele momento que vi que minha futura namorada era viciadassa em
+                        molho e que tambem odiava quando eu andava rapido, tomei uns murro ;-;, o encontro foi breve mas
+                        a satisfação foi enorme,me da um energia muito boa sua companhia.
+
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>16/09/2024 — O nosso dia</h3>
+                    <p> De tanto enrolar, mas não por mal e sim falta de oportunidade e coragem, mesmo sendo pressionado
+                        por voce e sabendo que eu estava enrolando, aparece essa oportunidade do show do dreamcatcher e
+                        que voce "infelizmente" teria que passar umas horas em rio preto, ja bolei um plano, melhor
+                        oportunidade para poder te dar as flores que voce tanto queria e uma bolsa para voce poder levar
+                        de forma discreta durante a viagem, para nao ser uma ecobag simples acabei tendo que aprender a
+                        bordar
+                        porque eu achava um detalhe interessante, apos horas e horas saiu os nossos bonequinhos, com
+                        tudo em mente marcado o horario para entregar as rosas, a menina uns dias antes avisa de querer
+                        ir em hotel porque a mãe nao gostou de ideia de voce dormir aqui, eu com medo de perder minha
+                        oportunidade perfeita acabei de forma desesperada convencer sua mãe, e foi mais tranquilo do que
+                        eu esperava, após o show e vendo que voce estava muito feliz fui dormir ,mas nao estava
+                        conseguindo dormir direito
+                        para chegar o
+                        amanha logo, sabendo que voce iria chegar aqui por volta das 7 , acabei acordando sozinho as 5
+                        da manha e nao conseguia mais dormir de tanta vontade de te ver e te dar algo que voce merecia
+                        tanto e queria, arrumei e organizei a casa ao meu ver mesmo a minha casa sendo muito vazia ,ao
+                        te ver ,meu Deus que lindeza , mulher gata ,levei para casa , deixei tudo pronto e deixei voce
+                        dormindo enquanto eu estudava ,mas sem conseguir focar para o momento, via voce na cama e ficava
+                        mexendo achando que nao estava confortavel ou muito quente e fui deixar voce mais a vontade e
+                        fui para a sala fazer qualquer coisa e nesse momento o buque chegou , todo vermelho e
+                        volumoso,lindo lindo ,mas menos bonito que voce obvio e queria te entregar o mais rapido
+                        possivel e
+                        como estava dormindo nao quis te acordar .Quando finalmente deu sinal que iria levantar ja corri
+                        e fui pegar a sua surpresa ao entregar foi um dos momentos mais gratificantes da minha vida e
+                        perguntei se queria namorar comigo e o você nao respondeu kkkkkk,porem ja sabia da resposta, te
+                        levei
+                        no melhor sushi na minha opiniao e voltamos para casa, queria ir no shopping ou aproveitar o dia
+                        com voce em casa ja que a gente nao tinha uma oportunidade dessas sempre e prefiriu ficar em
+                        casa tentando dormir por nao estar bem e sem problemas. Momento muito especial para mim,
+                        conquistar alguem que sempre sonhei e achava ser impossivel.
+
+                    </p>
+                </article>
+
+                <article class="moment">
+                    <h3>12/10/2024 — top dias mais tensos </h3>
+                    <p>
+                        Planejamos e planejado e decidimos que seu aniversario iria ser em auriflama, minha primeira vez
+                        saindo da cidade sozinho e ainda por cima declarar para seus pais, o que eu estava gaguejando
+                        até ensaiando era brincaideira, no onibus o tempo nao passava e tinha medo de parar no ponto
+                        errado, chegando la estava mais tenso que nunca, medo dos seus pais nao aceitar ou gaguejar
+                        feio, comemos e voce me tranquilizou e no final deu tudo certo, passamos o dia seguinte como
+                        namorados e conheci seus amigos que só ouvia falar, passei mal com a bebida , passamos o dia
+                        junto e fui na igreja com voce , dias atras voce falou do batismo e me explicou certinho ,
+                        naquele momento ja senti no peito que voce iria e que era o momento certo e durante o culto foi
+                        isso que aconteceu, foi uma das coisas mais lindas e emociantes que ja vi na vida, aproveitamos
+                        o lanchao em seguidas fomos para a casa, na despedida no dia seguinte , no onibus meus Deus
+                        ,fiquei uma hora tirando as lagrimas dos olhos, que bateu a saudade e que queria aquilo para
+                        mim( te ver com mais frequencia e de como seria bom se tudo realmente der certo).
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>30/11/2024 — mo cota sem se ver e boi bom que nao acaba mais </h3>
+                    <p>
+                        Depois de um tempinho sem se ver,marcamos de ir no rancho do cupim , nos arrumamos, voces me
+                        buscaram e chegando la
+                        eita lasqueira, lotadasso porque tinha um casamento (meus primos foram la quase 1 ano depois
+                        disso e falaram que era +- a comida
+                        e que era lotado mesmo) ai fomos no boi bom tudo na mesma mesa , conversa basica, demos umas
+                        bitoca e nos despedimos , lembro que aconteceu nada
+                        nada de diferente ,mas só de te ver ja me deixava muiiito feliz e nesses tempo passa rapido
+                        demais.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>15/12/2024 — Primeiro casamento que vou </h3>
+                    <p>
+                        Planejamos como eu iria e no fim fui com um kit da shui que compramos de ulitma hora,
+                        extremamente
+                        ansioso por nao saber me comportar
+                        e me arrumando nas pressas porque estava trabalhando e na epoca de natal, chegando la cheio de
+                        gente
+                        e bem vestida, pegamos a fila e
+                        sentamos num banco de madeira ,voce sai e o peso fica tudo em mim quase virando completamente o
+                        banco, coração parou mas tudo bem ,ficamos observamos
+                        o casamento e fomos comer, conheci seu parente tudo naquele dia e todos me trataram extremamente
+                        bem, comemos muito e muito bem , batemos perna com sua prima e o namorado dela na epoca
+                        e fomos na casa da sua vó passar a noite e no caminho fiz aquele carinho que fala tao bem até
+                        hoje
+                        kk e te dei o dunk valentines e aquele sueter, chegando na casa ,tudo novo, gente nova e nao
+                        sabia
+                        muito como agir ,me deram um colchão dormi com medo de aparecer uma cobra kkk.
+                        no dia seguinte fui um dos primeiro a acordar , demos um passeio e conheci a loja dos seus tios
+                        ,
+                        fizeram um churras de respeito ,ajudei a limpar (ajudar em uma coisa pelo menos né) e levar as
+                        mesas
+                        e cadeiras, demos umas andada , cheguei a comprimentar seu tio e tia mo timido, mais umas
+                        andanda na
+                        represa conversando sobre a vida e voces me levaram devolta para rio preto.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>31/12/2024 e 01/01/2025 — Happy new year </h3>
+                    <p>
+                        Cabou o ano e fui passar o ano novo ai, perto da namorada como sempre sonhei , peguei a minha
+                        mochila , me arrumei e esperando na estação , 1 hora de atraso nossa, perdi 1 hora que podia ter
+                        sido usado com voce se nao tivesse atrasado, mas na pratica atrasou apenas uns 20min, voce com
+                        seu
+                        pai me buscaram, sua mae e sua avó estavam na igreja e só cumprimentei seu avô e fomos para o
+                        quarto
+                        trocar ideia e voce me dar o presente , usei o tenis e a bermuda no ano novo. Comemos um
+                        churrasco
+                        bom demais, amei a carne de carneiro e seu primo querente mostrar os reels infitinos , voce
+                        ficou
+                        com odio e saiu (eu tambem achei muito repetitivo e carente ele ,mas eu que nao tinha coragem de
+                        expulsar ele dai), deixei voce ir desistressar sozinhar porque julguei ser melhor, vimos ums 4
+                        fogos
+                        e voltamos para a casa
+                        temos umas bitocas depois de expulsar seus avós da casa deles , acordamos de madrugada com o
+                        cell do
+                        seu avô tocando e voltamos a dormir. acordamos ,sua mae foi caminhar e eu mexendo no celular até
+                        voce acordar, fomos comprar pão , tomamos café da manha e bora sitio, denovo conhecendo gente
+                        nova
+                        (achei seus bisavos uns fofos, sua bisavó achei muito tranquila e cheia de historia para contar)
+                        e
+                        com medo do cachorrao la ,
+                        conversa tudo torta na rede, depois de comer churrasco, seu bisa nao gostou kkkkk e cabou o dia
+                        e na volta o carro de voces deu pau e tivemos nosso momento na escada.
+                        queria ter um sitio assim, só ficaria com o pé atras sobre a segurança e como eu me perderia
+                        facil no caminho para ir e sair talvez.
+
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>18/01/2025 — sushi de cria</h3>
+                    <p>
+                        Descobri que um mano que treinava comigo tinha um restaurante de sushi e pensei em barganhar
+                        com o boné kkkkk, achei meio caro ,mas é experiencia , nunca paguei tão caro numa refeição
+                        amei demais a comida e voce tambem, vendo sua feliciadade meio que ja valeu a pena, mo
+                        empolgação comendo experimentando as coisas , pena que ficou doente depois a coitada,
+                        tomamos um sorvetin no chiquinho e seus pais deixaram um tempinho para gente , lindões,
+                        fizeram a boa s2.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>16/02/2025 — fui passar mais um fim de semana ai</h3>
+                    <p>
+                        Voce me contou da chacara dos parente da rebeca que era um lugar bom para a gente dar uns pega,
+                        que tinha muitos quartos , contou para os seus pais de deixarem a gente ai e sua mae convidou
+                        todo mundo para fazer algo na chacara kkkkkk, quebrou nois e nao tinha como cancelar, cheguei na
+                        sua casa após a viagem , repeti 5 vezes o arroz e 4 vezes o feijao e fui dormir, brincadeira
+                        ,fomos """ver""" um filme e acabei te dando a aliança, ficou bom demais no seu dedo hehe , agora
+                        é toda minha hehheh. No dia seguinte logo cedo fomos para a chacara e só resenha na hora
+                        de fazer o churrasco, comer e bater papo é bom demais que isso, passamos um tempo papeando na
+                        piscina e voltamos para sua casa ver os filme,
+                        dia seguinte fui embora e nossa, que tristeza , nem para morarmos perto para se ver todo dia,
+                        sensação muito boa te ver nesses dias, é muita paz e conforto.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>09/03/2025 — Festa de aniversario de 2 anos da sua priminha </h3>
+                    <p>
+                        Me recordo que ainda quando estavamos nos aproximando pela segunda vez , voce me contou que
+                        estava indo para uma festa infantil de uns parente rico e tudo mais, e contei que queria ir
+                        tambem hehe e nao é que se tornou verdade, reencontrei uns parente seus e conheci uns novos,
+                        como os host da festa que troquei pouquissimas palavras e conheci finalmente sua prima dri e o
+                        Gustavo , muito gente boa e passamos todos nós por uns
+                        momento bem divertidos , enquanto voces com papo de mulher , nos homens fritando no brawl stars
+                        que inclusive nunca mais jogamos juntos , ambos enjoaram um pouco sabe, participamos daquele
+                        jogo
+                        de realidade aumentada que gostei pacas , joguei com voce e com seu pai (eu atirando apontando o
+                        dedo kkkk), alimentos muito bons e eu comendo seco um salgado que tinha um palito e nao sabia,
+                        dei uma espetada no ceu da boca mas vida que segue, sua mae na hora ficou seria e depois deu uma
+                        risada , seus avos sei la ,só cumprimentei e nem troquei muito papo , e aquele brinquedo , o
+                        maldito brinquedo , o cara estava na maldade sobre nós fiquei muito tonto e por muito tempo ,
+                        com ansia e os negocio tudo até o dia seguinte , sacanagem. No fim, foi um bom role, curti
+                        bastante o tempo que passamos juntos ,só tive pouca interação com seus parentes em geral
+                        principalmente todo o resto da sua familia ,mas acho que por voce tanto faz, comemos bem , nos
+                        divertimos e tudo joia.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>16/03/2025 — nosso ultimo dia só nois 2 ai</h3>
+                    <p>
+                        Combinamos de voce vir aqui comemorar nossos 6 meses de namoro e que eu deveria planejar tudo,
+                        tive a ideia de comer sushi que voce tanto queria, mas tambem queria comer poke para
+                        esperimentar e a decisao seria como voce estaria apos chegar em rio preto, no fim voce estava
+                        bem até demais , fui buscar voce a pé , busquei e fomos comprar algo para meus pais e um remedio
+                        para voce, chegamos em casa e ficamos bem sos, tranquilo ja que meus pais sao bem mais serio e
+                        retraidos, passamos uns minutos na cama fazendo nada só aproveitando o clima até dar o horario
+                        para comer, escolhi o hachi para sua decepcao kkk, mas queria que voce comesse denovo no lugar
+                        que voce aproveitou e a falta de opcao de restaurante japones aberto nesse horario e de
+                        churrasco a gente meio que estava enjoado, comemos bem e fomos logo no shopem, durante a espera
+                        tivemos uns papo torto mas eu gosto kkkk, chegamos la , vimos um filme , comemo um mcdonalds e
+                        voltamos para a casa , tivemos um bom momento a sós ja que meus pais nao saiam da sala ,
+                        aproveitamos nosso momento muito bem e fomos na rodoviaria que estava com clima de chuvas, esses
+                        dias assim de te ver durante o dia todo me da uma paz, me faz esquecer de todos os problemas,
+                        amo demais e agora só esperar um pouco, apos voce chegar na rodoviaria e que tivemos dificuldade
+                        de entrar ja que na teoria nao podia entrar , apenas esperei seu onibus chegar e fui embora e
+                        nossa caiu um pé dagua que meu Deus fiquei tudo ensopado kkkkkk.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>24/03/2025 — um role aleatorio</h3>
+                    <p>
+                        Voce com seu pai teria que passar em rio preto para tirar duvidas sobre o programa de aupair e o
+                        visto, e eu tinha que resolver uma questao no banco, nesse dia me arrumei com as roupa do dia a
+                        dia mesmo, o seu negocio foi extremamente rapido e o do meu lento até , nos marcamos de ir no
+                        mcdonalds, eu fui a pé que nuss sol quente, vi voces , cumprimentei seu pai, pegamos 3 combo do
+                        dia e é isso, tiramos umas foto juntas , uns papo aleatorio e que iria ter um casamento da
+                        igreja e em seguidas fomos em uma loja de essencias fazer o presente para o casamento, la
+                        trocamos mais umas ideia, testamos os perfumes contratipo e voces me levaram devolta, role
+                        relampago.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>12 e 13/04/2025 — pegar onibus no seu lado</h3>
+                    <p> Depois de voce ter que passar por rio preto para buscar o kit da empresa de tirar o visto
+                        ,tivemos um interação breve antes e depois ficamos um tempinho gostoso conversando sobre a vida
+                        e afins e tive que voltar em seguida para o trabalho, e depois de voce passar um tempo no
+                        shopping e decidir voltar , ficamos mais um tempo de papo mole só curtindo até termos que pegar
+                        o onibus, passamos na nossa loja , cumprimentamos meus pais e prima , fiquei pegando o vento na
+                        rodoviaria e fomos no onibus sentados juntinhos hhehe, passar o tempo junto com voce no onibus
+                        fez parece que as 3 horas foram 30 minutos só, quando chegamos fomos comer na casa dos seus pais
+                        ou comemos um lanche com a rebecca e richard , nao lembro, tivemos nosso momento na sala e
+                        amimir. No dia seguinte fomos para a igreja junto do richard e rebecca e no almoço tivemos um
+                        churras e depois fui pegar agua na geladeira e voce e sua mae me encarando kkkkk, pensei que
+                        tinha feito alguma besteira ,mas era só o bolo que nao tinha visto , só fiquei sabendo depois ,
+                        muito bom receber um bolinho e comemorar junto do seu pai ja que o aniversario é proximo , me
+                        senti bem especial rsrsrs. Tiramos um cochilo de tarde apos ver filme e fomos ao pique nique com
+                        o casal favorito , mo paz , por do sol e comida , jantamos na sua casa e tivemos nosso momento e
+                        na manha seguinte ja fui embora novamente ;-;
+
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>27/04/2025 — ultima vez em monte com voce antes dos eua</h3>
+                    <p>
+                        Era o dia que voce ia se despedir de todo mundo, nao me lembro exatamente como foi ,mas voces
+                        foram para monte e dava para eu ir ver voces, comemos churrasco novamente e fomos ao sitio, la
+                        passamos um booom tempo, seu pai dando um presente de bolhas que ele gostou mais que a crianca e
+                        seu primo que estava doente e recebeu um videogame e com voce indignada kkk, tiveram bolo e uns
+                        doce que a gente comeu , vimos a vida mais rural e seu tio trabalhando ,demos um role em cima da
+                        caminhonete e ficamos dando voltas e pegando o ar fresco, contaram sobre a
+                        cidadania italiana e mais umas historia de terceiros em seguida voces se despedindo , é algo
+                        triste de ver ,mas é uma fase necessaria para seu desenvolvimento.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>01/05/2025 — Até logo</h3>
+                    <p> nesse dia era feriado e fui dar um pulo em monte, faltando 3 semanas para esse dia , voltando
+                        para casa com meu pai cai a ficha que nao iria te ver a um bom tempo, lembro que dei mo chorada
+                        que nao consegui segurar e fiquei o trajeto inteiro tirando a lagrima e nao olhando para tras
+                        para meu pai nao ver nada kkk, mas chegou esse dia, fomos comer um lanchao com o nosso casal e
+                        voce se despediu da rebeca que ia viajar no dia seguinte, aproveitamos bem o filme e fomos
+                        dormir.No dia seguinte foi o dia perfeito para mim, ficar em casa sem fazer nada e só aproveitar
+                        as coisas, saimos umas boas vezes para comprar coisas para preparar comida, suco e afins , fomos
+                        ver o filme e aproveitar nosso dia perfeito(o meu , de fazer nada e ficar tranquilo),
+                        aproveitamos bem e no dia seguinte na despedida ,
+                        nossa ,nao consegui segurar a emoção e saiu kkk e voce querendo peidar ,mas é isso, foi um belo
+                        ciclo quase sem baixa , só coisa boa.
+                    </p>
+                </article>
+                <article class="moment">
+                    <h3>Feliz 1 ano de namoro</h3>
+                    <p>  Te desejo muita força e foco nessa sua fase de vida e paciencia que logo estaremos juntos denovo, te amo muito e que tenhamos muitos mais anos juntos S2
+                        
+                    </p>
+                </article>
+
+                </article>
+            </div>
+        </section>
+
+        <section class="card" id="galeria">
+            <h2>Alguns Cliques</h2>
+            <div class="divider"></div>
+            <div class="grid">
+                <figure>
+                    <img src="img/1.jpg" alt="">
+                    <figcaption>Nosso primeiro rolê</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/2.jpg" alt="">
+                    <figcaption>Segundo role</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/ult.jpg" alt="">
+                    <figcaption>Ultimo que pensei que seria</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/primeiro role pos.jpg" alt="">
+                    <figcaption>Primeira vez revendo voce hiihi</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/cabelo kkk.jpg" alt="">
+                    <figcaption>quando o meu cabelo tava zuadasso</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/ano novo.jpg" alt="">
+                    <figcaption>nois combinandinho no ano novo</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/carro.jpg" alt="">
+                    <figcaption>Nois em cima da caminhonete aproveitando o vento</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/casamento.jpg" alt="">
+                    <figcaption>Casamento do seu primo</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/Festa.jpg" alt="">
+                    <figcaption>Nois na festa da sua priminha de 2 anos</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/juntos.jpg" alt="">
+                    <figcaption>Nois junto numa noite qualquer</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/mo paz.jpg" alt="">
+                    <figcaption>Aproveitando o cineminha</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/mordendo o mochi.jpg" alt="">
+                    <figcaption>Tirando a paz do mochi</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/nois junto.jpg" alt="">
+                    <figcaption>Na casa da sua vó</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/o dia que ce ficou o dia todo aqui.jpg" alt="">
+                    <figcaption>Primeiro dia que gente teve todo o tempo um pro outro sem ninguem atrapalhando nois
+                    </figcaption>
+                </figure>
+                <figure>
+                    <img src="img/passeio.jpg" alt="">
+                    <figcaption>fotinha no iguatemi antes de ver o filme ruim</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/pos churras.jpg" alt="">
+                    <figcaption>Foto depois de nao sei quantas vezes no boi bom kkk</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/role.jpg" alt="">
+                    <figcaption>No mcdonalds </figcaption>
+                </figure>
+                <figure>
+                    <img src="img/seu niver.jpg" alt="">
+                    <figcaption>HAPPY BIRTHDAY TO YOU</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/sushi.jpg" alt="">
+                    <figcaption>Sushi no noso dia</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/sushi 2.jpg" alt="">
+                    <figcaption>Pos sushi no restante de um amigo</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <nav class="footer">
+            <a class="btn" href="#galeria">Ver Galeria</a>
+
+        </nav>
+
+    </main>
+    <style>
+        /* corações que sobem */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            80% {
+                transform: translateY(-80vh) scale(1.3);
+                opacity: .8;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(.8);
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = '💖';
+
+            // posição horizontal aleatória
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            // tamanho/escala aleatória
+            heart.style.fontSize = (10 + Math.random() * 16) + 'px';
+
+            document.body.appendChild(heart);
+
+            // remove depois que a animação termina
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // cria um coração a cada 500ms
+        setInterval(createHeart, 800);
+    </script>
+
+</body>
+
+</html>
